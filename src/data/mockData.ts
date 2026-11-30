@@ -17,6 +17,13 @@ export type Shift = {
   status: 'assigned' | 'open';
 };
 
+export type Absence = {
+  id: string;
+  employeeId: string;
+  date: string;
+  status: 'approved' | 'pending' | 'rejected';
+};
+
 export const employees: Employee[] = [
   {
     id: 'e0',
@@ -78,4 +85,17 @@ export const initialShifts: Shift[] = [
     service: 'Kotisiivous',
     status: 'assigned',
   },
+  {
+    id: 's3',
+    employeeId: 'e2',
+    customer: 'Asiakas D',
+    address: 'Leppävaara, Espoo',
+    date: '2026-11-29',
+    startTime: '09:00',
+    endTime: '12:00',
+    service: 'Kotisiivous',
+    status: 'assigned',
+  },
 ];
+
+export const initialAbsences: Absence[] = [];

@@ -7,16 +7,23 @@ type UpcomingShiftsProps = {
 };
 
 export default function UpcomingShifts({ shifts, employees }: UpcomingShiftsProps) {
-  const sortedShifts = [...shifts].sort((a, b) => {
-    const dateTimeA = `${a.date}T${a.startTime}`;
-    const dateTimeB = `${b.date}T${b.startTime}`;
+  const now = new Date();
 
-    return dateTimeA.localeCompare(dateTimeB);
-  });
+  const visibleShifts = [...shifts]
+    .filter((shift) => {
+      const shiftEnd = new Date(`${shift.date}T${shift.endTime}`);
+      return shiftEnd >= now;
+    })
+    .sort((a, b) => {
+      const dateTimeA = `${a.date}T${a.startTime}`;
+      const dateTimeB = `${b.date}T${b.startTime}`;
+
+      return dateTimeA.localeCompare(dateTimeB);
+    });
 
   return (
     <div className="shift-list">
-      {sortedShifts.map((shift) => {
+      {visibleShifts.map((shift) => {
         const employee = employees.find((item) => item.id === shift.employeeId);
 
         return (

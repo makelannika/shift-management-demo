@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 
 import Dashboard from './pages/Dashboard';
+import Absences from './pages/Absences';
 
-import { employees, initialShifts } from './data/mockData';
+import { saveData, loadData } from './utils/storage';
+
+import { employees, initialShifts, initialAbsences } from './data/mockData';
 
 const pageTitles: Record<string, string> = {
   dashboard: 'Yleiskatsaus',
@@ -15,7 +18,21 @@ const pageTitles: Record<string, string> = {
 
 export default function App() {
   const [activeUser, setActiveUser] = useState(employees[0]);
-  const [activePage, setActivePage] = useState('dashboard');
+  const [activePage, setActivePage] = useState(() => loadData('activePage', 'dashboard'));
+  const [shifts, setShifts] = useState(() => loadData('kotova-shifts', initialShifts));
+  const [absences, setAbsences] = useState(() => loadData('kotova-absences', initialAbsences));
+
+  useEffect(() => {
+    saveData('activePage', activePage);
+  }, [activePage]);
+
+  useEffect(() => {
+    saveData('kotova-shifts', shifts);
+  }, [shifts]);
+
+  useEffect(() => {
+    saveData('kotova-absences', absences);
+  }, [absences]);
 
   return (
     <div className="app-shell">
@@ -28,14 +45,22 @@ export default function App() {
           {activePage === 'dashboard' && (
             <Dashboard
               user={activeUser}
-              shifts={initialShifts}
+              shifts={shifts}
               employees={employees}
+              absences={absences}
               setActivePage={setActivePage}
             />
           )}
 
-          {activePage !== 'dashboard' && (
-            <section className="content-card placeholder-card"></section>
+          {activePage === 'absences' && (
+            <Absences
+              user={activeUser}
+              shifts={shifts}
+              absences={absences}
+              employees={employees}
+              setAbsences={setAbsences}
+              setShifts={setShifts}
+            />
           )}
         </div>
       </main>

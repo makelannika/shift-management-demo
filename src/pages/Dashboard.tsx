@@ -1,15 +1,22 @@
 import { CalendarDays, Users, AlertCircle, ArrowRight } from 'lucide-react';
-import { type Shift, type Employee } from '../data/mockData';
+import { type Shift, type Employee, type Absence } from '../data/mockData';
 import UpcomingShifts from '../components/UpcomingShifts';
 
 type DashboardProps = {
   user: Employee;
   shifts: Shift[];
   employees: Employee[];
+  absences: Absence[];
   setActivePage: (page: string) => void;
 };
 
-export default function Dashboard({ user, shifts, employees, setActivePage }: DashboardProps) {
+export default function Dashboard({
+  user,
+  shifts,
+  employees,
+  absences,
+  setActivePage,
+}: DashboardProps) {
   const openShifts = shifts.filter((shift) => shift.status === 'open');
 
   const stats = [
@@ -27,6 +34,13 @@ export default function Dashboard({ user, shifts, employees, setActivePage }: Da
       label: 'Avoimia vuoroja',
       value: openShifts.length,
       icon: AlertCircle,
+      detail: 'Odottaa sijaista',
+    },
+    {
+      label: 'Poissaoloja',
+      value: absences.length,
+      icon: AlertCircle,
+      detail: 'Odottaa hyväksyntää',
     },
   ];
 
@@ -54,6 +68,7 @@ export default function Dashboard({ user, shifts, employees, setActivePage }: Da
                     </div>
                   </div>
                   <strong className="stat-value">{stat.value}</strong>
+                  {stat.detail && <span className="stat-detail">{stat.detail}</span>}
                 </article>
               );
             })}
