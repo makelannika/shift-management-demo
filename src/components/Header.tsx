@@ -1,13 +1,13 @@
-import { Bell, ChevronDown } from 'lucide-react';
 import type { Employee } from '../data/mockData';
 
 type HeaderProps = {
   title: string;
   user: Employee;
-  setActiveUser?: (user: Employee) => void;
+  employees: Employee[];
+  setActiveUser: (user: Employee) => void;
 };
 
-export default function Header({ title, user }: HeaderProps) {
+export default function Header({ title, user, employees, setActiveUser }: HeaderProps) {
   return (
     <header className="header">
       <div>
@@ -16,11 +16,6 @@ export default function Header({ title, user }: HeaderProps) {
       </div>
 
       <div className="header-actions">
-        <button className="icon-button" aria-label="Ilmoitukset">
-          <Bell size={20} />
-          <span className="notification-dot" />
-        </button>
-
         <div className="profile">
           <div className="avatar">
             {user.name
@@ -29,10 +24,40 @@ export default function Header({ title, user }: HeaderProps) {
               .join('')}
           </div>
           <div className="profile-info">
-            <strong>{user.name}</strong>
+            <select
+              value={user.id}
+              onChange={(event) => {
+                const selectedUser = employees.find(
+                  (employee) => employee.id === event.target.value,
+                );
+
+                if (selectedUser) {
+                  setActiveUser(selectedUser);
+                }
+              }}
+            >
+              <optgroup label="Esihenkilö">
+                {employees
+                  .filter((employee) => employee.role === 'supervisor')
+                  .map((employee) => (
+                    <option key={employee.id} value={employee.id}>
+                      {employee.name}
+                    </option>
+                  ))}
+              </optgroup>
+
+              <optgroup label="Työntekijät">
+                {employees
+                  .filter((employee) => employee.role === 'employee')
+                  .map((employee) => (
+                    <option key={employee.id} value={employee.id}>
+                      {employee.name}
+                    </option>
+                  ))}
+              </optgroup>
+            </select>
             <span>{user.role === 'supervisor' ? 'Esihenkilö' : 'Työntekijä'}</span>
           </div>
-          <ChevronDown size={16} />
         </div>
       </div>
     </header>

@@ -20,13 +20,19 @@ const pageTitles: Record<string, string> = {
 };
 
 export default function App() {
-  const [activeUser, setActiveUser] = useState<Employee>(employees[1]);
+  const [activeUser, setActiveUser] = useState<Employee>(() =>
+    loadData('activeUser', employees[0]),
+  );
   const [activePage, setActivePage] = useState<string>(() => loadData('activePage', 'dashboard'));
   const [shifts, setShifts] = useState<Shift[]>(() => loadData('shifts', initialShifts));
   const [absences, setAbsences] = useState<Absence[]>(() => loadData('absences', initialAbsences));
   const [applications, setApplications] = useState<Application[]>(() =>
     loadData('applications', initialApplications),
   );
+
+  useEffect(() => {
+    saveData('activeUser', activeUser);
+  }, [activeUser]);
 
   useEffect(() => {
     saveData('activePage', activePage);
@@ -49,7 +55,12 @@ export default function App() {
       <Sidebar activePage={activePage} onNavigate={setActivePage} />
 
       <main className="main-content">
-        <Header title={pageTitles[activePage]} user={activeUser} setActiveUser={setActiveUser} />
+        <Header
+          title={pageTitles[activePage]}
+          user={activeUser}
+          employees={employees}
+          setActiveUser={setActiveUser}
+        />
 
         <div className="page-content">
           {activePage === 'dashboard' && (

@@ -27,12 +27,23 @@ button {
   font: inherit;
   cursor: pointer;
 }
-
+/*App*/
 .app-shell {
   display: flex;
   min-height: 100vh;
 }
-
+/*App*/
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+/*App*/
+.page-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 34px 36px;
+}
+/*Sidebar*/
 .sidebar {
   width: 250px;
   background: #142b40;
@@ -42,14 +53,14 @@ button {
   flex-direction: column;
   flex-shrink: 0;
 }
-
+/*Sidebar*/
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 0 8px 36px;
 }
-
+/*Sidebar*/
 .brand-icon {
   width: 42px;
   height: 42px;
@@ -60,22 +71,12 @@ button {
   font-size: 20px;
   font-weight: 700;
 }
-
-.brand strong,
-.brand span {
-  display: block;
-}
-
+/*Sidebar*/
 .brand strong {
+  display: block;
   font-size: 18px;
 }
-
-.brand span {
-  color: #aab9c7;
-  font-size: 12px;
-  margin-top: 3px;
-}
-
+/*Sidebar*/
 .nav-label {
   color: #8296a8;
   font-size: 10px;
@@ -83,12 +84,12 @@ button {
   font-weight: 700;
   padding: 0 12px 12px;
 }
-
+/*Sidebar*/
 .sidebar nav {
   display: grid;
   gap: 6px;
 }
-
+/*Sidebar*/
 .nav-item {
   display: flex;
   align-items: center;
@@ -102,33 +103,21 @@ button {
   text-align: left;
   font-size: 14px;
 }
-
+/*Sidebar*/
 .nav-item:hover,
 .nav-item.active {
   background: #25445f;
   color: white;
 }
-
+/*Sidebar*/
 .nav-item.active {
   box-shadow: inset 3px 0 #55a6df;
 }
-
+/*Sidebar*/
 .sidebar-bottom {
   margin-top: auto;
 }
-
-.demo-label {
-  padding: 24px 12px 0;
-  color: #8296a8;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.main-content {
-  flex: 1;
-  min-width: 0;
-}
-
+/*header*/
 .header {
   min-height: 100px;
   background: white;
@@ -138,50 +127,33 @@ button {
   align-items: center;
   justify-content: space-between;
 }
-
+/*header*/
 .breadcrumb {
   color: #82909d;
   font-size: 12px;
   margin-bottom: 7px;
 }
-
+/*header*/
 .header h1 {
   font-size: 23px;
   margin: 0;
   font-weight: 700;
 }
-
+/*header*/
 .header-actions,
 .profile {
   display: flex;
   align-items: center;
 }
-
+/*header*/
 .header-actions {
   gap: 25px;
 }
-
-.icon-button {
-  position: relative;
-  background: transparent;
-  border: 0;
-  color: #536577;
-}
-
-.notification-dot {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  background: #e58b48;
-  border-radius: 50%;
-  top: 0;
-  right: 0;
-}
-
+/*header*/
 .profile {
   gap: 10px;
 }
-
+/*header*/
 .avatar {
   width: 38px;
   height: 38px;
@@ -193,48 +165,43 @@ button {
   font-weight: 700;
   font-size: 13px;
 }
-
-.profile-info strong,
+/*header*/
 .profile-info span {
   display: block;
-}
-
-.profile-info strong {
-  font-size: 13px;
-}
-
-.profile-info span {
   color: #82909d;
   font-size: 11px;
   margin-top: 3px;
 }
-
-.page-content {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 34px 36px;
+/*header*/
+.profile-info select {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
 }
-
+/*Dashboard*/
 .welcome-section {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 26px;
 }
-
+/*Dashboard*/
 .welcome-section h2 {
   margin: 0 0 7px;
   font-size: 22px;
 }
-
+/*Pages*/
 .welcome-section p,
 .section-heading p {
   color: #7a8997;
   margin: 0;
   font-size: 13px;
 }
-
-.date-pill {
+/*Dashboard*/
+.date {
   background: white;
   border: 1px solid #e6eaee;
   border-radius: 20px;
@@ -242,14 +209,14 @@ button {
   color: #536577;
   font-size: 12px;
 }
-
+/*Dashboard*/
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
-
+/*Pages*/
 .stat-card,
 .content-card {
   background: white;
@@ -257,11 +224,11 @@ button {
   border-radius: 12px;
   box-shadow: 0 2px 8px rgb(20 43 64 / 3%);
 }
-
+/*Dashboard*/
 .stat-card {
   padding: 20px;
 }
-
+/*Dashboard*/
 .stat-top {
   display: flex;
   align-items: center;
@@ -269,7 +236,7 @@ button {
   color: #748493;
   font-size: 13px;
 }
-
+/*Dashboard*/
 .stat-icon {
   width: 36px;
   height: 36px;
@@ -279,37 +246,37 @@ button {
   display: grid;
   place-items: center;
 }
-
+/*Dashboard*/
 .stat-value {
   display: block;
   font-size: 29px;
   margin-top: 15px;
 }
-
+/*Dashboard*/
 .stat-detail {
   display: block;
   color: #8b98a4;
   font-size: 11px;
   margin-top: 4px;
 }
-
+/*Pages, AbsenceForm*/
 .content-card {
   padding: 24px;
   margin-bottom: 20px;
 }
-
+/*Pages, AbsenceForm*/
 .section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 20px;
 }
-
+/*Pages, AbsenceForm*/
 .section-heading h3 {
   margin: 0 0 6px;
   font-size: 16px;
 }
-
+/*Dashboard*/
 .text-button {
   display: inline-flex;
   align-items: center;
@@ -320,11 +287,11 @@ button {
   font-size: 12px;
   font-weight: 600;
 }
-
+/*UpcomingShifts*/
 .shift-list {
   display: grid;
 }
-
+/*UpcomingShifts, AbsenceList*/
 .shift-row {
   display: grid;
   grid-template-columns: 1.1fr 1.5fr 0.8fr 1fr 110px;
@@ -334,33 +301,33 @@ button {
   border-top: 1px solid #edf0f2;
   font-size: 12px;
 }
-
+/*UpcomingShifts*/
 .shift-date {
   display: flex;
   align-items: center;
   gap: 8px;
   color: #617487;
 }
-
+/*UpcomingShifts*/
 .shift-details strong,
 .shift-details span {
   display: block;
 }
-
+/*UpcomingShifts*/
 .shift-details strong {
   font-size: 13px;
 }
-
+/*UpcomingShifts*/
 .shift-details span {
   color: #8996a2;
   margin-top: 5px;
 }
-
+/*UpcomingShifts*/
 .shift-time,
 .shift-employee {
   color: #536577;
 }
-
+/*UpcomingShifts*/
 .status {
   text-align: center;
   padding: 6px 9px;
@@ -368,31 +335,31 @@ button {
   font-size: 10px;
   font-weight: 600;
 }
-
+/*UpcomingShifts, Replacements*/
 .status-assigned,
-.status-filled {
+.status-approved {
   background: #eaf5ee;
   color: #39815a;
 }
-
-.status-open {
+/*AbsenceList, UpcomingShifts, Replacements*/
+.status-open,
+.status-pending {
   background: #fff3e6;
   color: #b16a25;
 }
-
-.placeholder-card {
-  min-height: 220px;
+/*Replacements*/
+.status-closed {
+  background: #dcdee2;
+  color: #808e9c;
 }
 
 @media (max-width: 1000px) {
   .sidebar {
     width: 210px;
   }
-
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
   .shift-row {
     grid-template-columns: 1fr 1.5fr 0.8fr;
   }
@@ -457,14 +424,14 @@ button {
     gap: 8px;
   }
 }
-
+/*AbsenceForm*/
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 12px;
 }
-
+/*AbsenceForm*/
 .form-grid label {
   display: grid;
   gap: 8px;
@@ -472,7 +439,7 @@ button {
   font-size: 12px;
   font-weight: 600;
 }
-
+/*AbsenceForm*/
 .form-grid input {
   width: 100%;
   border: 1px solid #dce3e9;
@@ -482,12 +449,12 @@ button {
   background: white;
   font: inherit;
 }
-
+/*AbsenceForm*/
 .form-grid input:focus {
   outline: 2px solid #b7d9ef;
   border-color: #347eaf;
 }
-
+/*AbsenceForm*/
 .primary-button {
   background: #2879ae;
   color: white;
@@ -497,7 +464,7 @@ button {
   font-size: 13px;
   font-weight: 600;
 }
-
+/*AbsenceList, Replacements*/
 .secondary-button {
   text-align: center;
   padding: 6px 9px;
@@ -507,17 +474,18 @@ button {
   background: #2879ae;
   color: white;
 }
-
+/*Replacements*/
 .secondary-button:disabled {
-  background: #d4d7dd;
-  color: #768492;
+  background: #dcdee2;
+  color: #808e9c;
   cursor: not-allowed;
 }
-
-.primary-button:hover .secondary-button:hover {
+/*AbsenceList, Replacements*/
+.primary-button:hover,
+.secondary-button:hover {
   background: #1d638f;
 }
-
+/*Replacements*/
 .replacement-row,
 .application-row {
   display: flex;
@@ -527,24 +495,24 @@ button {
   padding: 17px 0;
   border-top: 1px solid #edf0f2;
 }
-
+/*Replacements*/
 .replacement-info,
 .application-row > div {
   display: grid;
   gap: 5px;
 }
-
+/*Replacements*/
 .replacement-info strong,
 .application-row strong {
   font-size: 13px;
 }
-
+/*Replacements*/
 .replacement-info span,
 .application-row span {
   color: #82909d;
   font-size: 12px;
 }
-
+/*Replacements*/
 .replacement-action {
   display: flex;
   align-items: center;
@@ -552,37 +520,17 @@ button {
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-
-.primary-button:disabled {
-  background: #cbd4dc;
-  cursor: not-allowed;
-}
-
-.status-pending {
-  background: #fff3e6;
-  color: #b16a25;
-}
-
-.status-approved {
-  background: #eaf5ee;
-  color: #39815a;
-}
-
-.status-closed {
-  background: #d4d7dd;
-  color: #768492;
-}
-
+/*Replacements*/
 .muted-text {
   color: #82909d;
   font-size: 13px;
 }
-
+/*Replacements*/
 .supervisor-shift {
   padding: 18px 0;
   border-top: 1px solid #edf0f2;
 }
-
+/*Replacements*/
 .empty-notice {
   margin-top: 12px;
   padding: 12px;
@@ -590,10 +538,6 @@ button {
   background: #fff7ec;
   color: #966329;
   font-size: 12px;
-}
-
-.application-row {
-  margin-top: 10px;
 }
 
 @media (max-width: 650px) {
