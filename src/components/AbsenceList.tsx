@@ -19,8 +19,8 @@ export default function AbsenceList({
       <span>{absence.date}</span>
       <span className="status status-open">Ilmoitettu</span>
       {user.role === 'employee' && (
-        <button className="cancel-button" onClick={() => cancelAbsence(absence.id)}>
-          Peru poissaolo
+        <button className="secondary-button" onClick={() => cancelAbsence(absence.id)}>
+          Peru ilmoitus
         </button>
       )}
     </div>

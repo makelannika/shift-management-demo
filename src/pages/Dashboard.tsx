@@ -1,5 +1,5 @@
 import { CalendarDays, Users, AlertCircle, ArrowRight } from 'lucide-react';
-import { type Shift, type Employee, type Absence } from '../data/mockData';
+import { type Shift, type Employee, type Absence, type Application } from '../data/mockData';
 import UpcomingShifts from '../components/UpcomingShifts';
 
 type DashboardProps = {
@@ -7,6 +7,7 @@ type DashboardProps = {
   shifts: Shift[];
   employees: Employee[];
   absences: Absence[];
+  applications: Application[];
   setActivePage: (page: string) => void;
 };
 
@@ -15,20 +16,28 @@ export default function Dashboard({
   shifts,
   employees,
   absences,
+  applications,
   setActivePage,
 }: DashboardProps) {
   const openShifts = shifts.filter((shift) => shift.status === 'open');
+  const openApplications = applications.filter((application) => application.status === 'pending');
+  const now = new Date();
+  const upcomingShifts = [...shifts].filter((shift) => {
+    const shiftEnd = new Date(`${shift.date}T${shift.endTime}`);
+    return shiftEnd >= now;
+  });
 
   const stats = [
     {
       label: 'Työvuoroja',
-      value: shifts.length,
+      value: upcomingShifts.length,
       icon: CalendarDays,
     },
     {
-      label: 'Työntekijöitä',
-      value: employees.length,
-      icon: Users,
+      label: 'Poissaoloja',
+      value: absences.length,
+      icon: AlertCircle,
+      detail: 'Odottaa hyväksyntää',
     },
     {
       label: 'Avoimia vuoroja',
@@ -37,10 +46,10 @@ export default function Dashboard({
       detail: 'Odottaa sijaista',
     },
     {
-      label: 'Poissaoloja',
-      value: absences.length,
-      icon: AlertCircle,
-      detail: 'Odottaa hyväksyntää',
+      label: 'Avoimia sijaisuushakuja',
+      value: openApplications.length,
+      icon: Users,
+      detail: 'Odottaa vastausta',
     },
   ];
 
@@ -89,8 +98,8 @@ export default function Dashboard({
         <UpcomingShifts
           shifts={
             user.role === 'supervisor'
-              ? shifts
-              : shifts.filter((shift) => shift.employeeId === user.id)
+              ? upcomingShifts
+              : upcomingShifts.filter((shift) => shift.employeeId === user.id)
           }
           employees={employees}
         />

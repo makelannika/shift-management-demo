@@ -5,34 +5,44 @@ import Header from './components/Header';
 
 import Dashboard from './pages/Dashboard';
 import Absences from './pages/Absences';
+import Replacements from './pages/Replacements';
 
 import { saveData, loadData } from './utils/storage';
 
-import { employees, initialShifts, initialAbsences } from './data/mockData';
+import { type Employee, type Shift, type Absence, type Application } from './data/mockData';
+import { employees, initialShifts, initialAbsences, initialApplications } from './data/mockData';
 
 const pageTitles: Record<string, string> = {
   dashboard: 'Yleiskatsaus',
   shifts: 'Työvuorot',
   absences: 'Poissaolot',
+  replacements: 'Sijaisuudet',
 };
 
 export default function App() {
-  const [activeUser, setActiveUser] = useState(employees[0]);
-  const [activePage, setActivePage] = useState(() => loadData('activePage', 'dashboard'));
-  const [shifts, setShifts] = useState(() => loadData('kotova-shifts', initialShifts));
-  const [absences, setAbsences] = useState(() => loadData('kotova-absences', initialAbsences));
+  const [activeUser, setActiveUser] = useState<Employee>(employees[1]);
+  const [activePage, setActivePage] = useState<string>(() => loadData('activePage', 'dashboard'));
+  const [shifts, setShifts] = useState<Shift[]>(() => loadData('shifts', initialShifts));
+  const [absences, setAbsences] = useState<Absence[]>(() => loadData('absences', initialAbsences));
+  const [applications, setApplications] = useState<Application[]>(() =>
+    loadData('applications', initialApplications),
+  );
 
   useEffect(() => {
     saveData('activePage', activePage);
   }, [activePage]);
 
   useEffect(() => {
-    saveData('kotova-shifts', shifts);
+    saveData('shifts', shifts);
   }, [shifts]);
 
   useEffect(() => {
-    saveData('kotova-absences', absences);
+    saveData('absences', absences);
   }, [absences]);
+
+  useEffect(() => {
+    saveData('applications', applications);
+  }, [applications]);
 
   return (
     <div className="app-shell">
@@ -48,6 +58,7 @@ export default function App() {
               shifts={shifts}
               employees={employees}
               absences={absences}
+              applications={applications}
               setActivePage={setActivePage}
             />
           )}
@@ -59,6 +70,18 @@ export default function App() {
               absences={absences}
               employees={employees}
               setAbsences={setAbsences}
+              setShifts={setShifts}
+            />
+          )}
+
+          {activePage === 'replacements' && (
+            <Replacements
+              user={activeUser}
+              employees={employees}
+              shifts={shifts}
+              absences={absences}
+              applications={applications}
+              setApplications={setApplications}
               setShifts={setShifts}
             />
           )}

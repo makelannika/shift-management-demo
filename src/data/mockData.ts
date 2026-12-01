@@ -24,6 +24,13 @@ export type Absence = {
   status: 'approved' | 'pending' | 'rejected';
 };
 
+export type Application = {
+  id: string;
+  employeeId: string;
+  shiftId: string;
+  status: 'approved' | 'pending' | 'closed';
+};
+
 export const employees: Employee[] = [
   {
     id: 'e0',
@@ -40,13 +47,13 @@ export const employees: Employee[] = [
   {
     id: 'e2',
     name: 'Miika Laine',
-    skills: ['Kotisiivous', 'Ikkunanpesu'],
+    skills: ['Kotisiivous', 'Ikkunanpesu', 'Muuttosiivous'],
     role: 'employee',
   },
   {
     id: 'e3',
     name: 'Sara Niemi',
-    skills: ['Kotisiivous', 'Toimistosiivous'],
+    skills: ['Kotisiivous', 'Toimistosiivous', 'Muuttosiivous'],
     role: 'employee',
   },
 ];
@@ -86,7 +93,7 @@ export const initialShifts: Shift[] = [
     status: 'assigned',
   },
   {
-    id: 's3',
+    id: 's4',
     employeeId: 'e2',
     customer: 'Asiakas D',
     address: 'Leppävaara, Espoo',
@@ -96,6 +103,19 @@ export const initialShifts: Shift[] = [
     service: 'Kotisiivous',
     status: 'assigned',
   },
+  {
+    id: 's5',
+    employeeId: 'e3',
+    customer: 'Asiakas E',
+    address: 'Pasila, Helsinki',
+    date: '2026-12-04',
+    startTime: '10:00',
+    endTime: '12:00',
+    service: 'Kotisiivous',
+    status: 'assigned',
+  },
 ];
 
 export const initialAbsences: Absence[] = [];
+
+export const initialApplications: Application[] = [];

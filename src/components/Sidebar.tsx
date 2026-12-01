@@ -1,4 +1,10 @@
-import { LayoutDashboard, CalendarDays, ClipboardList, Settings } from 'lucide-react';
+import {
+  LayoutDashboard,
+  CalendarDays,
+  ClipboardList,
+  ClipboardCheck,
+  Settings,
+} from 'lucide-react';
 
 type SidebarProps = {
   activePage: string;
@@ -9,6 +15,7 @@ const navigation = [
   { id: 'dashboard', label: 'Yleiskatsaus', icon: LayoutDashboard },
   { id: 'shifts', label: 'Työvuorot', icon: CalendarDays },
   { id: 'absences', label: 'Poissaolot', icon: ClipboardList },
+  { id: 'replacements', label: 'Sijaisuudet', icon: ClipboardCheck },
 ];
 
 export default function Sidebar({ activePage, onNavigate }: SidebarProps) {

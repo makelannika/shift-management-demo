@@ -380,16 +380,6 @@ button {
   color: #b16a25;
 }
 
-.cancel-button {
-  text-align: center;
-  padding: 6px 9px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 600;
-  background: #2879ae;
-  color: white;
-}
-
 .placeholder-card {
   min-height: 220px;
 }
@@ -508,6 +498,112 @@ button {
   font-weight: 600;
 }
 
-.primary-button:hover .cancel-button:hover {
+.secondary-button {
+  text-align: center;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  background: #2879ae;
+  color: white;
+}
+
+.secondary-button:disabled {
+  background: #d4d7dd;
+  color: #768492;
+  cursor: not-allowed;
+}
+
+.primary-button:hover .secondary-button:hover {
   background: #1d638f;
+}
+
+.replacement-row,
+.application-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 0;
+  border-top: 1px solid #edf0f2;
+}
+
+.replacement-info,
+.application-row > div {
+  display: grid;
+  gap: 5px;
+}
+
+.replacement-info strong,
+.application-row strong {
+  font-size: 13px;
+}
+
+.replacement-info span,
+.application-row span {
+  color: #82909d;
+  font-size: 12px;
+}
+
+.replacement-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.primary-button:disabled {
+  background: #cbd4dc;
+  cursor: not-allowed;
+}
+
+.status-pending {
+  background: #fff3e6;
+  color: #b16a25;
+}
+
+.status-approved {
+  background: #eaf5ee;
+  color: #39815a;
+}
+
+.status-closed {
+  background: #d4d7dd;
+  color: #768492;
+}
+
+.muted-text {
+  color: #82909d;
+  font-size: 13px;
+}
+
+.supervisor-shift {
+  padding: 18px 0;
+  border-top: 1px solid #edf0f2;
+}
+
+.empty-notice {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff7ec;
+  color: #966329;
+  font-size: 12px;
+}
+
+.application-row {
+  margin-top: 10px;
+}
+
+@media (max-width: 650px) {
+  .replacement-row,
+  .application-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .replacement-action {
+    justify-content: flex-start;
+  }
 }
