@@ -31,6 +31,13 @@ export default function Replacements({
     return hours * 60 + minutes;
   }
 
+  function overlaps(shift1: Shift, shift2: Shift) {
+    return (
+      toMinutes(shift1.startTime) < toMinutes(shift2.endTime) &&
+      toMinutes(shift1.endTime) > toMinutes(shift2.startTime)
+    );
+  }
+
   function hasOverlappingShift(employeeId: string, targetShift: Shift) {
     return shifts.some((shift) => {
       if (
@@ -42,16 +49,13 @@ export default function Replacements({
         return false;
       }
 
-      return (
-        toMinutes(targetShift.startTime) < toMinutes(shift.endTime) &&
-        toMinutes(targetShift.endTime) > toMinutes(shift.startTime)
-      );
+      return overlaps(targetShift, shift);
     });
   }
 
   function isEligible(employeeId: string, shiftId: string): boolean {
-    const employee = employees.find((e) => e.id === employeeId);
-    const targetShift = shifts.find((s) => s.id === shiftId);
+    const employee = employees.find((employee) => employee.id === employeeId);
+    const targetShift = shifts.find((shift) => shift.id === shiftId);
 
     if (!employee || !targetShift || targetShift.status !== 'open') return false;
     if (targetShift.employeeId === employeeId) return false;
@@ -99,12 +103,12 @@ export default function Replacements({
 
   function withdrawApplication(applicationId: string) {
     setApplications((current) =>
-      current.map((item) => (item.id === applicationId ? { ...item, status: 'closed' } : item)),
+      current.map((application) => (application.id === applicationId ? { ...application, status: 'closed' } : application)),
     );
   }
 
   function removeApplication(applicationId: string) {
-    setApplications((current) => current.filter((item) => item.id !== applicationId));
+    setApplications((current) => current.filter((application) => application.id !== applicationId));
   }
 
   function approveApplication(applicationId: string) {
@@ -143,6 +147,18 @@ export default function Replacements({
         }
 
         if (item.shiftId === application.shiftId && item.status === 'pending') {
+          return { ...item, status: 'closed' };
+        }
+
+        const shiftToCompare = shifts.find((s) => s.id === item.shiftId);
+
+        if (
+          shiftToCompare &&
+          item.shiftId !== application.shiftId &&
+          item.employeeId === application.employeeId &&
+          item.status === 'pending' &&
+          overlaps(shift, shiftToCompare)
+        ) {
           return { ...item, status: 'closed' };
         }
 
