@@ -60,7 +60,13 @@ export default function Dashboard({
           <h2>Hei, {user.name.split(' ')[0]}!</h2>
           {user.role === 'supervisor' && <p>Tässä on yhteenveto työvuorojen tilanteesta.</p>}
         </div>
-        <span className="date-pill">30. marraskuuta 2026</span>
+        <span className="date">
+          {new Date().toLocaleDateString('fi-FI', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })}
+        </span>
       </section>
       {user.role === 'supervisor' && (
         <>

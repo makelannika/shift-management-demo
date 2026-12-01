@@ -68,7 +68,7 @@ export default function Replacements({
     return true;
   }
 
-  function alreadyApplied(shiftId: string) : boolean {
+  function alreadyApplied(shiftId: string): boolean {
     return applications.some(
       (application) =>
         application.shiftId === shiftId &&
@@ -229,7 +229,7 @@ export default function Replacements({
                 .map((shift) => {
                   const eligible = isEligible(user.id, shift.id);
 
-                  const applied = alreadyApplied(shift.id)
+                  const applied = alreadyApplied(shift.id);
 
                   const applicantCount = applications.filter(
                     (application) =>

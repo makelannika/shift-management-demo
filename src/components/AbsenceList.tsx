@@ -17,7 +17,7 @@ export default function AbsenceList({
     <div className="shift-row" key={absence.id}>
       <strong>{employees.find((employee) => employee.id === absence.employeeId)?.name}</strong>
       <span>{absence.date}</span>
-      <span className="status status-open">Ilmoitettu</span>
+      <span className="status status-pending">Ilmoitettu</span>
       {user.role === 'employee' && (
         <button className="secondary-button" onClick={() => cancelAbsence(absence.id)}>
           Peru ilmoitus
