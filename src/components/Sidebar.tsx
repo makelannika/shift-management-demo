@@ -3,12 +3,13 @@ import {
   CalendarDays,
   ClipboardList,
   ClipboardCheck,
-  Settings,
+  RotateCcw,
 } from 'lucide-react';
 
 type SidebarProps = {
   activePage: string;
   onNavigate: (page: string) => void;
+  onReset: () => void;
 };
 
 const navigation = [
@@ -18,7 +19,7 @@ const navigation = [
   { id: 'replacements', label: 'Sijaisuudet', icon: ClipboardCheck },
 ];
 
-export default function Sidebar({ activePage, onNavigate }: SidebarProps) {
+export default function Sidebar({ activePage, onNavigate, onReset }: SidebarProps) {
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -48,9 +49,9 @@ export default function Sidebar({ activePage, onNavigate }: SidebarProps) {
       </nav>
 
       <div className="sidebar-bottom">
-        <button className="nav-item">
-          <Settings size={19} />
-          <span>Asetukset</span>
+        <button className="nav-item" onClick={() => onReset()}>
+          <RotateCcw size={19} />
+          <span>Resetoi</span>
         </button>
       </div>
     </aside>

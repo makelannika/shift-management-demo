@@ -50,9 +50,21 @@ export default function App() {
     saveData('applications', applications);
   }, [applications]);
 
+  function resetData() {
+    const confirmed = window.confirm('Haluatko palauttaa sovelluksen alkuperäisen testitilan?')
+
+    if (!confirmed) return;
+
+    setActiveUser(employees[0]);
+    setActivePage('dashboard');
+    setShifts([...initialShifts]);
+    setAbsences([...initialAbsences]);
+    setApplications([...initialApplications]);
+  }
+
   return (
     <div className="app-shell">
-      <Sidebar activePage={activePage} onNavigate={setActivePage} />
+      <Sidebar activePage={activePage} onNavigate={setActivePage} onReset={resetData} />
 
       <main className="main-content">
         <Header
