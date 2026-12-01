@@ -1,5 +1,8 @@
+import { type Dispatch, type SetStateAction } from 'react';
+
 import AbsenceForm from '../components/AbsenceForm';
 import AbsenceList from '../components/AbsenceList';
+
 import type { Absence, Employee, Shift } from '../data/mockData';
 
 type AbsencesProps = {
@@ -7,8 +10,8 @@ type AbsencesProps = {
   shifts: Shift[];
   absences: Absence[];
   employees: Employee[];
-  setAbsences: (absences: Absence[]) => void;
-  setShifts: (shifts: Shift[]) => void;
+  setAbsences: Dispatch<SetStateAction<Absence[]>>;
+  setShifts: Dispatch<SetStateAction<Shift[]>>;
 };
 
 export default function Absences({
@@ -20,7 +23,7 @@ export default function Absences({
   setShifts,
 }: AbsencesProps) {
   const relevantAbsences =
-    user.role === 'employee' ? absences.filter((item) => item.employeeId === user.id) : absences;
+    user.role === 'employee' ? absences.filter((absence) => absence.employeeId === user.id) : absences;
 
   function reportAbsence(date: string) {
     const affectedShifts = shifts.filter(
@@ -39,10 +42,10 @@ export default function Absences({
       status: 'pending',
     };
 
-    setAbsences([...absences, newAbsence]);
+    setAbsences((current) => [...current, newAbsence]);
 
-    setShifts(
-      shifts.map((shift) =>
+    setShifts((current) =>
+      current.map((shift) =>
         shift.employeeId === user.id && shift.date === date ? { ...shift, status: 'open' } : shift,
       ),
     );
@@ -65,10 +68,10 @@ export default function Absences({
         shift.status === 'open',
     );
 
-    setAbsences(absences.filter((absence) => absence.id !== absenceId));
+    setAbsences((current) => current.filter((absence) => absence.id !== absenceId));
 
-    setShifts(
-      shifts.map((shift) =>
+    setShifts((current) =>
+      current.map((shift) =>
         shift.employeeId === absenceToCancel.employeeId &&
         shift.date === absenceToCancel.date &&
         shift.status === 'open'

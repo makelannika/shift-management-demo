@@ -482,7 +482,7 @@ button {
 }
 /*AbsenceList, Replacements*/
 .primary-button:hover,
-.secondary-button:hover {
+.secondary-button:hover:not(:disabled) {
   background: #1d638f;
 }
 /*Replacements*/

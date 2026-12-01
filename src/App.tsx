@@ -51,7 +51,7 @@ export default function App() {
   }, [applications]);
 
   function resetData() {
-    const confirmed = window.confirm('Haluatko palauttaa sovelluksen alkuperäisen testitilan?')
+    const confirmed = window.confirm('Haluatko palauttaa sovelluksen alkuperäisen testitilan?');
 
     if (!confirmed) return;
 
