@@ -6,6 +6,8 @@ function toMinutes(time: string): number {
 }
 
 export function overlaps(shift1: Shift, shift2: Shift) {
+  if (shift1.date !== shift2.date) return false;
+
   return (
     toMinutes(shift1.startTime) < toMinutes(shift2.endTime) &&
     toMinutes(shift1.endTime) > toMinutes(shift2.startTime)
