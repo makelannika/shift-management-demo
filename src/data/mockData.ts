@@ -45,7 +45,7 @@ export const employees: Employee[] = [
     name: 'Aino Viitanen',
     skills: ['Kotisiivous', 'Muuttosiivous'],
     role: 'employee',
-    customers: ['Asiakas A', 'Asiakas B', 'Asiakas C'],
+    customers: ['Asiakas A', 'Asiakas B', 'Asiakas D'],
   },
   {
     id: 'e3',
@@ -59,7 +59,7 @@ export const employees: Employee[] = [
     name: 'Sara Niemi',
     skills: ['Kotisiivous', 'Toimistosiivous', 'Muuttosiivous'],
     role: 'employee',
-    customers: ['Asiakas D', 'Asiakas E'],
+    customers: ['Asiakas C', 'Asiakas D'],
   },
 ];
 
@@ -69,7 +69,7 @@ export const initialShifts: Shift[] = [
     employeeId: 'e2',
     customer: 'Asiakas A',
     address: 'Kallio, Helsinki',
-    date: '2026-12-04',
+    date: '2026-12-14',
     startTime: '08:00',
     endTime: '11:00',
     service: 'Kotisiivous',
@@ -80,7 +80,7 @@ export const initialShifts: Shift[] = [
     employeeId: 'e2',
     customer: 'Asiakas B',
     address: 'Töölö, Helsinki',
-    date: '2026-12-04',
+    date: '2026-12-14',
     startTime: '12:00',
     endTime: '15:00',
     service: 'Muuttosiivous',
@@ -91,18 +91,18 @@ export const initialShifts: Shift[] = [
     employeeId: 'e3',
     customer: 'Asiakas C',
     address: 'Leppävaara, Espoo',
-    date: '2026-12-04',
+    date: '2026-12-14',
     startTime: '09:00',
     endTime: '12:00',
     service: 'Kotisiivous',
-    status: 'assigned',
+    status: 'open',
   },
   {
     id: 's4',
     employeeId: 'e4',
     customer: 'Asiakas D',
-    address: 'Leppävaara, Espoo',
-    date: '2026-12-04',
+    address: 'Tapiola, Espoo',
+    date: '2026-12-15',
     startTime: '14:00',
     endTime: '16:00',
     service: 'Kotisiivous',
@@ -113,7 +113,7 @@ export const initialShifts: Shift[] = [
     employeeId: 'e4',
     customer: 'Asiakas E',
     address: 'Pasila, Helsinki',
-    date: '2026-12-04',
+    date: '2026-12-15',
     startTime: '10:00',
     endTime: '12:00',
     service: 'Kotisiivous',
@@ -124,14 +124,38 @@ export const initialShifts: Shift[] = [
     employeeId: 'e3',
     customer: 'Asiakas C',
     address: 'Leppävaara, Espoo',
-    date: '2026-12-05',
+    date: '2026-12-21',
     startTime: '09:00',
     endTime: '12:00',
+    service: 'Kotisiivous',
+    status: 'open',
+  },
+  {
+    id: 's7',
+    employeeId: 'e3',
+    customer: 'Asiakas C',
+    address: 'Leppävaara, Espoo',
+    date: '2026-12-28',
+    startTime: '08:00',
+    endTime: '10:00',
     service: 'Kotisiivous',
     status: 'assigned',
   },
 ];
 
-export const initialAbsences: Absence[] = [];
+export const initialAbsences: Absence[] = [
+  {
+    id: 'ab1',
+    employeeId: 'e3',
+    date: '2026-12-14',
+    status: 'pending',
+  },
+  {
+    id: 'ab2',
+    employeeId: 'e3',
+    date: '2026-12-21',
+    status: 'pending',
+  },
+];
 
 export const initialApplications: Application[] = [];
