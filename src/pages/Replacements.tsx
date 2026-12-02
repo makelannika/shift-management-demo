@@ -1,6 +1,12 @@
 import { type Dispatch, type SetStateAction } from 'react';
 import { type Employee, type Shift, type Absence, type Application } from '../data/mockData';
 
+import { alreadyApplied, isEligible, overlaps } from '../utils/applicationHelpers';
+
+import ApplicationList from '../components/ApplicationList';
+import OpenShiftsList from '../components/OpenShiftsList';
+import ApplicationHandling from '../components/ApplicationHandling';
+
 type replacementsProps = {
   user: Employee;
   employees: Employee[];
@@ -9,12 +15,6 @@ type replacementsProps = {
   applications: Application[];
   setApplications: Dispatch<SetStateAction<Application[]>>;
   setShifts: Dispatch<SetStateAction<Shift[]>>;
-};
-
-const statusLabels: Record<Application['status'], string> = {
-  pending: 'Odottaa hyväksyntää',
-  approved: 'Hyväksytty',
-  closed: 'Ei valittu',
 };
 
 export default function Replacements({
@@ -26,67 +26,13 @@ export default function Replacements({
   setApplications,
   setShifts,
 }: replacementsProps) {
-  function toMinutes(time: string): number {
-    const [hours, minutes] = time.split(':').map(Number);
-    return hours * 60 + minutes;
-  }
-
-  function overlaps(shift1: Shift, shift2: Shift) {
-    return (
-      toMinutes(shift1.startTime) < toMinutes(shift2.endTime) &&
-      toMinutes(shift1.endTime) > toMinutes(shift2.startTime)
-    );
-  }
-
-  function hasOverlappingShift(employeeId: string, targetShift: Shift) {
-    return shifts.some((shift) => {
-      if (
-        shift.id === targetShift.id ||
-        shift.employeeId !== employeeId ||
-        shift.date !== targetShift.date ||
-        shift.status !== 'assigned'
-      ) {
-        return false;
-      }
-
-      return overlaps(targetShift, shift);
-    });
-  }
-
-  function isEligible(employeeId: string, shiftId: string): boolean {
-    const employee = employees.find((employee) => employee.id === employeeId);
-    const targetShift = shifts.find((shift) => shift.id === shiftId);
-
-    if (!employee || !targetShift || targetShift.status !== 'open') return false;
-    if (targetShift.employeeId === employeeId) return false;
-    if (!employee.skills.includes(targetShift.service)) return false;
-
-    const hasAbsence = absences.some(
-      (absence) => absence.employeeId === employeeId && absence.date === targetShift.date,
-    );
-
-    if (hasAbsence) return false;
-
-    if (hasOverlappingShift(employeeId, targetShift)) return false;
-
-    return true;
-  }
-
-  function alreadyApplied(shiftId: string): boolean {
-    return applications.some(
-      (application) =>
-        application.shiftId === shiftId &&
-        application.employeeId === user.id &&
-        application.status !== 'closed',
-    );
-  }
   function applyForShift(shiftId: string) {
-    if (!isEligible(user.id, shiftId)) {
+    if (!isEligible(employees, shifts, absences, user.id, shiftId)) {
       alert('Et voi hakea tätä vuoroa.');
       return;
     }
 
-    if (alreadyApplied(shiftId)) {
+    if (alreadyApplied(applications, shiftId, user.id)) {
       alert('Olet jo hakenut tätä vuoroa.');
       return;
     }
@@ -103,7 +49,9 @@ export default function Replacements({
 
   function withdrawApplication(applicationId: string) {
     setApplications((current) =>
-      current.map((application) => (application.id === applicationId ? { ...application, status: 'closed' } : application)),
+      current.map((application) =>
+        application.id === applicationId ? { ...application, status: 'closed' } : application,
+      ),
     );
   }
 
@@ -123,7 +71,7 @@ export default function Replacements({
       return;
     }
 
-    if (!isEligible(application.employeeId, application.shiftId)) {
+    if (!isEligible(employees, shifts, absences, application.employeeId, application.shiftId)) {
       alert('Hakija ei ole enää saatavilla tai sovellu tähän vuoroon.');
       return;
     }
@@ -184,180 +132,36 @@ export default function Replacements({
 
       {user.role === 'employee' && (
         <>
-          <section className="content-card">
-            <h3>Omat hakemukset</h3>
+          <ApplicationList
+            applications={applications}
+            shifts={shifts}
+            userId={user.id}
+            withdrawApplication={withdrawApplication}
+            removeApplication={removeApplication}
+          />
 
-            {applications.filter((application) => application.employeeId === user.id).length ===
-            0 ? (
-              <p className="muted-text">Et ole vielä hakenut vuoroja.</p>
-            ) : (
-              applications
-                .filter((application) => application.employeeId === user.id)
-                .map((application) => {
-                  const shift = shifts.find((item) => item.id === application.shiftId);
-
-                  return (
-                    <div className="replacement-row" key={application.id}>
-                      <div className="replacement-info">
-                        <strong>{shift?.service}</strong>
-                        <span>
-                          {shift?.date} · {shift?.startTime}–{shift?.endTime}
-                        </span>
-                        <span>{shift?.address}</span>
-                      </div>
-
-                      <div className="replacement-action">
-                        <span className={`status status-${application.status}`}>
-                          {statusLabels[application.status]}
-                        </span>
-
-                        {application.status === 'pending' && (
-                          <button
-                            className="secondary-button"
-                            onClick={() => withdrawApplication(application.id)}
-                          >
-                            Peru hakemus
-                          </button>
-                        )}
-                        {application.status === 'closed' && (
-                          <button
-                            className="secondary-button"
-                            onClick={() => removeApplication(application.id)}
-                          >
-                            Poista
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })
-            )}
-          </section>
-
-          <section className="content-card">
-            <h3>Avoimet sijaisvuorot</h3>
-
-            {shifts.filter((shift) => shift.status === 'open').length === 0 ? (
-              <p className="muted-text">Ei avoimia vuoroja.</p>
-            ) : (
-              shifts
-                .filter((shift) => shift.status === 'open')
-                .map((shift) => {
-                  const eligible = isEligible(user.id, shift.id);
-
-                  const applied = alreadyApplied(shift.id);
-
-                  const applicantCount = applications.filter(
-                    (application) =>
-                      application.shiftId === shift.id && application.status === 'pending',
-                  ).length;
-
-                  return (
-                    <div className="replacement-row" key={shift.id}>
-                      <div className="replacement-info">
-                        <strong>{shift.service}</strong>
-                        <span>
-                          {shift.date} · {shift.startTime}–{shift.endTime}
-                        </span>
-                        <span>{shift.address}</span>
-                        <span>{applicantCount} odottavaa hakemusta</span>
-                      </div>
-
-                      <div className="replacement-action">
-                        {!eligible && !applied && (
-                          <span className="status status-closed">Ei sovellu</span>
-                        )}
-
-                        {applied ? (
-                          <span className="status status-pending">Haettu</span>
-                        ) : (
-                          <button
-                            className="secondary-button"
-                            disabled={!eligible}
-                            onClick={() => applyForShift(shift.id)}
-                          >
-                            Hae vuoroa
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })
-            )}
-          </section>
+          <OpenShiftsList
+            shifts={shifts}
+            employees={employees}
+            absences={absences}
+            applications={applications}
+            user={user}
+            applyForShift={applyForShift}
+          />
         </>
       )}
 
       {user.role === 'supervisor' && (
-        <section className="content-card">
-          <div className="section-heading">
-            <div>
-              <h3>Hakemusten käsittely</h3>
-              <p>Esihenkilö hyväksyy lopullisen sijaisen.</p>
-            </div>
-          </div>
-
-          {shifts
-            .filter((shift) => shift.status === 'open')
-            .map((shift) => {
-              const pendingApplications = applications.filter(
-                (application) =>
-                  application.shiftId === shift.id && application.status === 'pending',
-              );
-
-              const eligibleEmployees = employees.filter((employee) =>
-                isEligible(employee.id, shift.id),
-              );
-
-              return (
-                <div className="supervisor-shift" key={shift.id}>
-                  <div className="replacement-info">
-                    <strong>
-                      {shift.service} · {shift.address}
-                    </strong>
-                    <span>
-                      {shift.date} · {shift.startTime}–{shift.endTime}
-                    </span>
-                  </div>
-
-                  {pendingApplications.length === 0 ? (
-                    <div className="empty-notice">
-                      Ei vielä hakemuksia.
-                      {eligibleEmployees.length === 0
-                        ? ' Sopivia ja saatavilla olevia työntekijöitä ei löytynyt.'
-                        : ` ${eligibleEmployees.length} soveltuvaa työntekijää voi hakea vuoroa.`}
-                    </div>
-                  ) : (
-                    pendingApplications.map((application) => {
-                      const applicant = employees.find(
-                        (employee) => employee.id === application.employeeId,
-                      );
-
-                      return (
-                        <div className="application-row" key={application.id}>
-                          <div>
-                            <strong>{applicant?.name}</strong>
-                            <span>{applicant?.skills.join(' · ')}</span>
-                          </div>
-
-                          <button
-                            className="secondary-button"
-                            onClick={() => approveApplication(application.id)}
-                          >
-                            Hyväksy sijaiseksi
-                          </button>
-                        </div>
-                      );
-                    })
-                  )}
-                </div>
-              );
-            })}
-
-          {shifts.every((shift) => shift.status !== 'open') && (
-            <p className="muted-text">Ei avoimia sijaisvuoroja.</p>
-          )}
-        </section>
+        <>
+          <ApplicationHandling
+            shifts={shifts}
+            applications={applications}
+            employees={employees}
+            absences={absences}
+            isEligible={isEligible}
+            approveApplication={approveApplication}
+          />
+        </>
       )}
     </>
   );

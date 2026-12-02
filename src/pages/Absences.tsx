@@ -23,7 +23,9 @@ export default function Absences({
   setShifts,
 }: AbsencesProps) {
   const relevantAbsences =
-    user.role === 'employee' ? absences.filter((absence) => absence.employeeId === user.id) : absences;
+    user.role === 'employee'
+      ? absences.filter((absence) => absence.employeeId === user.id)
+      : absences;
 
   function reportAbsence(date: string) {
     const affectedShifts = shifts.filter(
@@ -86,28 +88,13 @@ export default function Absences({
   return (
     <>
       {user.role === 'employee' && <AbsenceForm onSubmit={reportAbsence} />}
-      <section className="content-card">
-        <div className="section-heading">
-          <div>
-            <h3>Ilmoitetut poissaolot</h3>
 
-            {relevantAbsences.length === 0 ? (
-              <p>Ei poissaoloilmoituksia.</p>
-            ) : (
-              <AbsenceList
-                user={user}
-                absences={
-                  user.role === 'employee'
-                    ? absences.filter((absence) => absence.employeeId === user.id)
-                    : absences
-                }
-                employees={employees}
-                cancelAbsence={cancelAbsence}
-              />
-            )}
-          </div>
-        </div>
-      </section>
+      <AbsenceList
+        user={user}
+        employees={employees}
+        absences={relevantAbsences}
+        cancelAbsence={cancelAbsence}
+      />
     </>
   );
 }

@@ -3,6 +3,7 @@ export type Employee = {
   name: string;
   skills: string[];
   role: 'employee' | 'supervisor';
+  customers: string[];
 };
 
 export type Shift = {
@@ -33,35 +34,39 @@ export type Application = {
 
 export const employees: Employee[] = [
   {
-    id: 'e0',
+    id: 'e1',
     name: 'Ella Lehto',
     skills: [''],
     role: 'supervisor',
-  },
-  {
-    id: 'e1',
-    name: 'Aino Viitanen',
-    skills: ['Kotisiivous', 'Muuttosiivous'],
-    role: 'employee',
+    customers: [''],
   },
   {
     id: 'e2',
-    name: 'Miika Laine',
-    skills: ['Kotisiivous', 'Ikkunanpesu', 'Muuttosiivous'],
+    name: 'Aino Viitanen',
+    skills: ['Kotisiivous', 'Muuttosiivous'],
     role: 'employee',
+    customers: ['Asiakas A', 'Asiakas B', 'Asiakas C'],
   },
   {
     id: 'e3',
+    name: 'Miika Laine',
+    skills: ['Kotisiivous', 'Ikkunanpesu', 'Muuttosiivous'],
+    role: 'employee',
+    customers: ['Asiakas C'],
+  },
+  {
+    id: 'e4',
     name: 'Sara Niemi',
     skills: ['Kotisiivous', 'Toimistosiivous', 'Muuttosiivous'],
     role: 'employee',
+    customers: ['Asiakas D', 'Asiakas E'],
   },
 ];
 
 export const initialShifts: Shift[] = [
   {
     id: 's1',
-    employeeId: 'e1',
+    employeeId: 'e2',
     customer: 'Asiakas A',
     address: 'Kallio, Helsinki',
     date: '2026-12-04',
@@ -72,7 +77,7 @@ export const initialShifts: Shift[] = [
   },
   {
     id: 's2',
-    employeeId: 'e1',
+    employeeId: 'e2',
     customer: 'Asiakas B',
     address: 'Töölö, Helsinki',
     date: '2026-12-04',
@@ -83,7 +88,7 @@ export const initialShifts: Shift[] = [
   },
   {
     id: 's3',
-    employeeId: 'e2',
+    employeeId: 'e3',
     customer: 'Asiakas C',
     address: 'Leppävaara, Espoo',
     date: '2026-12-04',
@@ -94,7 +99,7 @@ export const initialShifts: Shift[] = [
   },
   {
     id: 's4',
-    employeeId: 'e2',
+    employeeId: 'e4',
     customer: 'Asiakas D',
     address: 'Leppävaara, Espoo',
     date: '2026-12-04',
@@ -105,11 +110,22 @@ export const initialShifts: Shift[] = [
   },
   {
     id: 's5',
-    employeeId: 'e3',
+    employeeId: 'e4',
     customer: 'Asiakas E',
     address: 'Pasila, Helsinki',
     date: '2026-12-04',
     startTime: '10:00',
+    endTime: '12:00',
+    service: 'Kotisiivous',
+    status: 'assigned',
+  },
+  {
+    id: 's6',
+    employeeId: 'e3',
+    customer: 'Asiakas C',
+    address: 'Leppävaara, Espoo',
+    date: '2026-12-05',
+    startTime: '09:00',
     endTime: '12:00',
     service: 'Kotisiivous',
     status: 'assigned',
