@@ -114,7 +114,7 @@ export default function Replacements({
       }),
     );
 
-    alert('Sijaisuus vahvistettu.')
+    alert('Sijaisuus vahvistettu.');
   }
 
   return (

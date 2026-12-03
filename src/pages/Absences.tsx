@@ -47,11 +47,11 @@ export default function Absences({
       ),
     );
 
-    alert(`${affectedShifts.length} ${
-      affectedShifts.length === 1
-      ? 'työvuoro'
-      : 'työvuoroa'
-    } avattu sijaisen haettavaksi.`);
+    alert(
+      `${affectedShifts.length} ${
+        affectedShifts.length === 1 ? 'työvuoro' : 'työvuoroa'
+      } avattu sijaisen haettavaksi.`,
+    );
   }
 
   function cancelAbsence(absenceId: string) {

@@ -1,9 +1,4 @@
-import {
-  LayoutDashboard,
-  ClipboardList,
-  ClipboardCheck,
-  RotateCcw,
-} from 'lucide-react';
+import { LayoutDashboard, ClipboardList, ClipboardCheck, RotateCcw } from 'lucide-react';
 
 type SidebarProps = {
   activePage: string;

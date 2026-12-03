@@ -62,10 +62,10 @@ export default function ApplicationHandling({
                   {eligibleEmployees.length === 0
                     ? ' Sopivia ja saatavilla olevia työntekijöitä ei löytynyt.'
                     : ` ${eligibleEmployees.length} ${
-                      eligibleEmployees.length === 1
-                      ? 'soveltuva työntekijä'
-                      : 'soveltuvaa työntekijää'
-                    } voi hakea vuoroa.`}
+                        eligibleEmployees.length === 1
+                          ? 'soveltuva työntekijä'
+                          : 'soveltuvaa työntekijää'
+                      } voi hakea vuoroa.`}
                 </div>
               ) : (
                 pendingApplications.map((application) => {
