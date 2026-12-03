@@ -23,7 +23,6 @@ export default function Stats({ upcomingShifts, absences, shifts, applications }
       label: 'Poissaoloja',
       value: absences.length,
       icon: AlertCircle,
-      detail: 'Odottaa hyväksyntää',
     },
     {
       label: 'Avoimia vuoroja',
