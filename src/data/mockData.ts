@@ -169,4 +169,17 @@ export const initialAbsences: Absence[] = [
   },
 ];
 
-export const initialApplications: Application[] = [];
+export const initialApplications: Application[] = [
+  {
+    id: 'app1',
+    employeeId: 'e4',
+    shiftId: 's6',
+    status: 'pending',
+  },
+  {
+    id: 'app2',
+    employeeId: 'e2',
+    shiftId: 's6',
+    status: 'pending',
+  },
+];
