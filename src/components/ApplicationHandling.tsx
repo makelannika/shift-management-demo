@@ -30,7 +30,7 @@ export default function ApplicationHandling({
       <div className="section-heading">
         <div>
           <h3>Hakemusten käsittely</h3>
-          <p>Esihenkilö hyväksyy lopullisen sijaisen.</p>
+          <p>Tarkastele avoimia vuoroja ja hyväksy sijaisuuksia.</p>
         </div>
       </div>
 

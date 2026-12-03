@@ -113,6 +113,8 @@ export default function Replacements({
         return item;
       }),
     );
+
+    alert('Sijaisuus vahvistettu.')
   }
 
   return (
