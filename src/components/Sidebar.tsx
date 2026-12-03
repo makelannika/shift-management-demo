@@ -1,6 +1,5 @@
 import {
   LayoutDashboard,
-  CalendarDays,
   ClipboardList,
   ClipboardCheck,
   RotateCcw,
@@ -14,7 +13,6 @@ type SidebarProps = {
 
 const navigation = [
   { id: 'dashboard', label: 'Yleiskatsaus', icon: LayoutDashboard },
-  { id: 'shifts', label: 'Työvuorot', icon: CalendarDays },
   { id: 'absences', label: 'Poissaolot', icon: ClipboardList },
   { id: 'replacements', label: 'Sijaisuudet', icon: ClipboardCheck },
 ];

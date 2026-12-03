@@ -32,11 +32,6 @@ export default function Absences({
       (shift) => shift.employeeId === user.id && shift.date === date && shift.status === 'assigned',
     );
 
-    if (affectedShifts.length === 0) {
-      alert('Valitulle päivälle ei löytynyt avattavia vuoroja.');
-      return;
-    }
-
     const newAbsence: Absence = {
       id: crypto.randomUUID(),
       employeeId: user.id,
@@ -52,7 +47,11 @@ export default function Absences({
       ),
     );
 
-    alert(`${affectedShifts.length} työvuoroa avattu sijaisen haettavaksi.`);
+    alert(`${affectedShifts.length} ${
+      affectedShifts.length === 1
+      ? 'työvuoro'
+      : 'työvuoroa'
+    } avattu sijaisen haettavaksi.`);
   }
 
   function cancelAbsence(absenceId: string) {

@@ -117,19 +117,6 @@ export default function Replacements({
 
   return (
     <>
-      <section className="content-card">
-        <div className="section-heading">
-          <div>
-            <h3>Sijaisvuorojen hallinta</h3>
-            <p>
-              {user.role === 'employee'
-                ? 'Hae avoimia vuoroja.'
-                : 'Käsittele työntekijöiden hakemuksia.'}
-            </p>
-          </div>
-        </div>
-      </section>
-
       {user.role === 'employee' && (
         <>
           <ApplicationList

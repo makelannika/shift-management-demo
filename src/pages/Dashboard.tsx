@@ -19,7 +19,6 @@ export default function Dashboard({
   employees,
   absences,
   applications,
-  setActivePage,
 }: DashboardProps) {
   const now = new Date();
   const upcomingShifts = [...shifts].filter((shift) => {
@@ -47,7 +46,6 @@ export default function Dashboard({
             : upcomingShifts.filter((shift) => shift.employeeId === user.id)
         }
         employees={employees}
-        setActivePage={setActivePage}
       />
     </>
   );

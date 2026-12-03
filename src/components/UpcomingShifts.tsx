@@ -1,13 +1,12 @@
 import { type Shift, type Employee } from '../data/mockData';
-import { CalendarDays, ArrowRight } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
 
 type UpcomingShiftsProps = {
   shifts: Shift[];
   employees: Employee[];
-  setActivePage: (page: string) => void;
 };
 
-export default function UpcomingShifts({ shifts, employees, setActivePage }: UpcomingShiftsProps) {
+export default function UpcomingShifts({ shifts, employees }: UpcomingShiftsProps) {
   const upcomingShifts = [...shifts].sort((a, b) => {
     const dateTimeA = `${a.date}T${a.startTime}`;
     const dateTimeB = `${b.date}T${b.startTime}`;
@@ -21,9 +20,6 @@ export default function UpcomingShifts({ shifts, employees, setActivePage }: Upc
         <div>
           <h3>Seuraavat työvuorot</h3>
         </div>
-        <button className="text-button" onClick={() => setActivePage('shifts')}>
-          Kaikki vuorot <ArrowRight size={16} />
-        </button>
       </div>
 
       <div className="shift-list">
