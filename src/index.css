@@ -492,7 +492,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 17px 0;
+  padding: 17px 8px;
   border-top: 1px solid #edf0f2;
 }
 /*Replacements*/
@@ -503,6 +503,7 @@ button {
 }
 .replacement-info {
   background: #f8fbff;
+  padding: 8px;
 }
 /*Replacements*/
 .replacement-info strong,

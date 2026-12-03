@@ -4,6 +4,7 @@ import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 
 import Dashboard from './pages/Dashboard';
+import Shifts from './pages/Shifts';
 import Absences from './pages/Absences';
 import Replacements from './pages/Replacements';
 
@@ -85,6 +86,8 @@ export default function App() {
               setActivePage={setActivePage}
             />
           )}
+
+          {activePage === 'shifts' && <Shifts />}
 
           {activePage === 'absences' && (
             <Absences

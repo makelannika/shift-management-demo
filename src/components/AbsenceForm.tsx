@@ -29,7 +29,7 @@ export default function AbsenceForm({ onSubmit }: AbsenceFormProps) {
         </label>
       </div>
 
-      <button className="primary-button" onClick={handleSubmit}>
+      <button className="secondary-button" onClick={handleSubmit}>
         Lähetä poissaoloilmoitus
       </button>
     </section>
