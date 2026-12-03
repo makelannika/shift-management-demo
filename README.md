@@ -35,7 +35,7 @@ Tavoitteena on nopeuttaa ja vähentää poissaolojen käsittelyyn liittyvää ma
 
 ## 3. Demon käyttö
 
-Demo sisältää kuvitteelliset esimerkkityöntekijät, työvuorot ja poissaolot.
+Demo sisältää kuvitteelliset esimerkkityöntekijät, työvuorot, poissaolot ja sijaisuushakemukset.
 
 Erillistä kirjautumista ei tarvita. Käyttäjäroolia voi vaihtaa sovelluksen oikean yläkulman käyttäjävalikosta. Näin sovellusta voi kokeilla sekä esihenkilön että työntekijän näkökulmasta.
 
