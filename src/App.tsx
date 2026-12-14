@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { useState, useEffect } from 'react';
 
 import Sidebar from './components/Sidebar';
@@ -9,8 +10,14 @@ import Replacements from './pages/Replacements';
 
 import { saveData, loadData } from './utils/storage';
 
-import { type Employee, type Shift, type Absence, type Application } from './data/mockData';
-import { employees, initialShifts, initialAbsences, initialApplications } from './data/mockData';
+import {
+  type Employee,
+  type Shift,
+  type Absence,
+  type Application,
+  employees,
+  createDemoData,
+} from './data/mockData';
 
 const pageTitles: Record<string, string> = {
   dashboard: 'Yleiskatsaus',
@@ -19,14 +26,19 @@ const pageTitles: Record<string, string> = {
 };
 
 export default function App() {
+  const [initialDemoData] = useState(() => createDemoData());
   const [activeUser, setActiveUser] = useState<Employee>(() =>
     loadData('activeUser', employees[0]),
   );
   const [activePage, setActivePage] = useState<string>(() => loadData('activePage', 'dashboard'));
-  const [shifts, setShifts] = useState<Shift[]>(() => loadData('shifts', initialShifts));
-  const [absences, setAbsences] = useState<Absence[]>(() => loadData('absences', initialAbsences));
+  const [shifts, setShifts] = useState<Shift[]>(() =>
+    loadData('shifts-v2', initialDemoData.shifts),
+  );
+  const [absences, setAbsences] = useState<Absence[]>(() =>
+    loadData('absences-v2', initialDemoData.absences),
+  );
   const [applications, setApplications] = useState<Application[]>(() =>
-    loadData('applications', initialApplications),
+    loadData('applications-v2', initialDemoData.applications),
   );
 
   useEffect(() => {
@@ -38,15 +50,15 @@ export default function App() {
   }, [activePage]);
 
   useEffect(() => {
-    saveData('shifts', shifts);
+    saveData('shifts-v2', shifts);
   }, [shifts]);
 
   useEffect(() => {
-    saveData('absences', absences);
+    saveData('absences-v2', absences);
   }, [absences]);
 
   useEffect(() => {
-    saveData('applications', applications);
+    saveData('applications-v2', applications);
   }, [applications]);
 
   function resetData() {
@@ -54,11 +66,13 @@ export default function App() {
 
     if (!confirmed) return;
 
+    const demoData = createDemoData();
+
     setActiveUser(employees[0]);
     setActivePage('dashboard');
-    setShifts([...initialShifts]);
-    setAbsences([...initialAbsences]);
-    setApplications([...initialApplications]);
+    setShifts(demoData.shifts);
+    setAbsences(demoData.absences);
+    setApplications(demoData.applications);
   }
 
   return (
@@ -109,6 +123,8 @@ export default function App() {
           )}
         </div>
       </main>
+
+      <Analytics />
     </div>
   );
 }

@@ -15,6 +15,7 @@ Tavoitteena on nopeuttaa ja vähentää poissaolojen käsittelyyn liittyvää ma
 ## 2. Keskeiset ominaisuudet
 
 ### Työntekijä
+
 - Poissaolon ilmoittaminen päivämääräkohtaisesti.
 - Omien työvuorojen tarkastelu.
 - Avoimien sijaisvuorojen tarkastelu.
@@ -22,12 +23,14 @@ Tavoitteena on nopeuttaa ja vähentää poissaolojen käsittelyyn liittyvää ma
 - Hakeminen avoimiin sijaisvuoroihin.
 
 ### Esihenkilö
+
 - Työvuorojen yleisen tilanteen tarkastelu.
 - Avoimien sijaisvuorojen ja hakemusten tarkastelu.
 - Hakijoiden soveltuvuuden vertailu.
 - Sijaisuuksien hyväksyminen.
 
 ### Liiketoimintasäännöt ja poikkeustilanteet
+
 - Poissaolon ilmoittaminen avaa tarvittavat sijaisuudet hakuun automaattisesti.
 - Sijaiseksi hakeminen edellyttää, että työntekijällä on vuoroon vaadittavat taidot, eikä hänellä ole päällekkäistä vahvistettua työvuoroa tai poissaoloa.
 - Esihenkilön hyväksyessä sijaisen, muut kyseiseen vuoroon kohdistuneet hakemukset suljetaan automaattisesti.
@@ -51,6 +54,7 @@ Sovellus tallentaa muutokset selaimen localStorage-tallennustilaan.
 ## 5. Käynnistäminen paikallisesti
 
 Vaatimukset:
+
 - Node.js
 - npm
 
@@ -80,12 +84,12 @@ npm run dev
 
 Avaa terminaalissa ilmoitettu paikallinen osoite selaimessa.
 
-
 ## 7. Rajaukset ja jatkokehitys
 
 Kyseessä on rajatun laajuuden selainpohjainen demo.
 
 Toteutuksessa on yksinkertaistettu useita ominaisuuksia:
+
 - Poissaolo ilmoitetaan päiväkohtaisesti.
 - Poissaoloilmoitukseen ei voi liittää dokumentteja.
 - Soveltuvuuden arviointi perustuu rajattuihin kriteereihin.

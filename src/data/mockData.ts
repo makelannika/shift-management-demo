@@ -63,7 +63,7 @@ export const employees: Employee[] = [
   },
 ];
 
-export const initialShifts: Shift[] = [
+const initialShifts: Shift[] = [
   {
     id: 's1',
     employeeId: 'e2',
@@ -154,7 +154,7 @@ export const initialShifts: Shift[] = [
   },
 ];
 
-export const initialAbsences: Absence[] = [
+const initialAbsences: Absence[] = [
   {
     id: 'ab1',
     employeeId: 'e3',
@@ -169,7 +169,7 @@ export const initialAbsences: Absence[] = [
   },
 ];
 
-export const initialApplications: Application[] = [
+const initialApplications: Application[] = [
   {
     id: 'app1',
     employeeId: 'e4',
@@ -183,3 +183,55 @@ export const initialApplications: Application[] = [
     status: 'pending',
   },
 ];
+
+const BASELINE_DATE = '2026-12-14';
+const FIRST_SHIFT_OFFSET = 2;
+
+function getDaysBetween(date: string, baseline: string): number {
+  const [year, month, day] = date.split('-').map(Number);
+  const [baseYear, baseMonth, baseDay] = baseline.split('-').map(Number);
+
+  const currentUtc = Date.UTC(year, month - 1, day);
+  const baselineUtc = Date.UTC(baseYear, baseMonth - 1, baseDay);
+
+  return Math.round((currentUtc - baselineUtc) / (1000 * 60 * 60 * 24));
+}
+
+function formatLocalDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
+function moveDateToCurrentPeriod(originalDate: string): string {
+  const offset = getDaysBetween(originalDate, BASELINE_DATE);
+
+  const today = new Date();
+  const newDate = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate() + FIRST_SHIFT_OFFSET + offset,
+  );
+
+  return formatLocalDate(newDate);
+}
+
+export function createDemoData() {
+  return {
+    shifts: initialShifts.map((shift) => ({
+      ...shift,
+      date: moveDateToCurrentPeriod(shift.date),
+    })),
+
+    absences: initialAbsences.map((absence) => ({
+      ...absence,
+      date: moveDateToCurrentPeriod(absence.date),
+    })),
+
+    applications: initialApplications.map((application) => ({
+      ...application,
+    })),
+  };
+}
